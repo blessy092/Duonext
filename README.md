@@ -1,0 +1,65 @@
+# DuoNext
+
+Women's dresses and jewellery store. *Where Style Finds You.*
+
+## Run it
+
+```powershell
+npm install
+npm run dev          # http://localhost:3000
+```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` then `npm start` | Production build and server |
+| `npm test` | Unit tests (cart, money, search) |
+| `npm run typecheck` / `npm run lint` | Static checks |
+| `npm run brand` | Rebuild web logo and icons from `public/brand/logo-original.jpeg` |
+
+Settings are optional in Phase 1. To change them, copy `.env.example` to `.env.local`.
+
+## Installed versions (Phase 1)
+
+| Package | Version |
+|---|---|
+| Node.js / npm | 26.15.1 / 11.21.3 |
+| next | 16.5.3 |
+| react / react-dom | 19.3.1 |
+| typescript | 5.9.3 |
+| tailwindcss | 4.3.3 |
+| framer-motion | 15.0.3 |
+| lucide-react | 1.96.0 |
+| zod | 4.6.7 |
+| vitest | 5.1.2 |
+| sharp | 0.35.6 |
+
+`package-lock.json` pins the exact tree.
+
+## Layout
+
+```
+src/app/            routes, root layout, icons
+src/components/     ui/ layout/ home/ product/ motion/
+src/context/        cart, wishlist and open-panel state
+src/services/       product access (Supabase replaces the samples in Phase 3)
+src/data/samples/   SAMPLE products and testimonials, not real
+src/lib/            site details, SEO helper, money, cart and search logic
+src/validation/     Zod schemas
+design/             poster kept for reference
+```
+
+## Sample content
+
+Products, prices, illustrations and testimonials are samples for development.
+While they are shown, every page is marked `noindex`. Setting
+`NEXT_PUBLIC_SHOW_SAMPLES=false` hides them and allows indexing (rebuild after changing it).
+
+## Status
+
+Done: **Phase 1** (design system, homepage, collection pages, About, Contact;
+bag, wishlist and search saved in the browser).
+
+Not yet: accounts and database (2), product management (3), product pages and filters (4),
+checkout (5), Razorpay (6), customer dashboard (7), admin (8), SEO and performance (9),
+security, deployment and launch checklist (10). The site is not ready to take orders.
