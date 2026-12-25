@@ -156,7 +156,7 @@ export function Panels() {
       <Drawer open={panel === "menu"} onClose={close} title="Menu" side="left">
         <nav aria-label="Mobile">
           <ul>
-            {navLinks.map((l) => (
+            {[...navLinks, { href: "/account", label: "My account" }].map((l) => (
               <li key={l.href} className="border-b border-blush">
                 <Link href={l.href} onClick={close} className="block py-4 text-sm uppercase tracking-[0.2em]">
                   {l.label}

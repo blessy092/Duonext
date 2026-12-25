@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Heart, Menu, Search, ShoppingBag } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -74,6 +74,9 @@ export function Header() {
           <IconButton label="Search" onClick={() => setPanel("search")} className="hidden lg:grid">
             <Search size={20} />
           </IconButton>
+          <Link href="/account" aria-label="My account" className="hidden size-11 place-items-center min-[400px]:grid">
+            <User size={20} />
+          </Link>
           <IconButton label="Wishlist" count={wishlist.length} onClick={() => setPanel("wishlist")}>
             <Heart size={20} />
           </IconButton>

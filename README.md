@@ -49,6 +49,23 @@ src/validation/     Zod schemas
 design/             poster kept for reference
 ```
 
+## Accounts
+
+Login uses Supabase Auth. Set the three Supabase values in `.env.local`, then create the first admin:
+
+```powershell
+npm run create-user -- admin you@example.com
+npm run create-user -- user customer@example.com
+```
+
+| Role | Can do |
+|---|---|
+| User | Register, log in, edit name and phone, change password, see their bag and wishlist |
+| Admin | All of the above, list accounts, add accounts, change roles, block and unblock |
+
+Public sign-up sends a confirmation email. Supabase's built-in email service is limited
+to testing, so set up custom SMTP before launch.
+
 ## Sample content
 
 Products, prices, illustrations and testimonials are samples for development.
@@ -60,6 +77,8 @@ While they are shown, every page is marked `noindex`. Setting
 Done: **Phase 1** (design system, homepage, collection pages, About, Contact;
 bag, wishlist and search saved in the browser).
 
-Not yet: accounts and database (2), product management (3), product pages and filters (4),
+Partly done: **Phase 2** (accounts and roles; no database tables yet, no password reset).
+
+Not yet: product management (3), product pages and filters (4),
 checkout (5), Razorpay (6), customer dashboard (7), admin (8), SEO and performance (9),
 security, deployment and launch checklist (10). The site is not ready to take orders.
