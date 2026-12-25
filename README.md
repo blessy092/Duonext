@@ -75,6 +75,12 @@ see all of them, from the latest 100 Razorpay orders. There is no webhook, stock
 reduction, shipping charge or order email yet. Live keys are refused while sample
 products are shown.
 
+## Products
+
+Admins add, edit and delete products from the dashboard. Each product and its photo are
+stored in the public Supabase Storage bucket `catalogue`, created on the first save.
+They appear in the shop next to the samples. Stock is not reduced by orders.
+
 ## Sample content
 
 Products, prices, illustrations and testimonials are samples for development.

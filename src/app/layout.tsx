@@ -6,6 +6,7 @@ import { Panels } from "@/components/layout/Panels";
 import { Motion } from "@/components/motion/Motion";
 import { ShopProvider } from "@/context/ShopContext";
 import { showSamples, site } from "@/lib/site";
+import { getAllProducts } from "@/services/catalogue";
 import "./globals.css";
 
 const jost = Jost({ variable: "--font-jost", subsets: ["latin"] });
@@ -22,12 +23,13 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#F9F1ED" };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const products = await getAllProducts();
   return (
     <html lang="en-IN" data-scroll-behavior="smooth" className={`${jost.variable} ${cormorant.variable} ${allura.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col font-sans">
         <Motion>
-          <ShopProvider>
+          <ShopProvider products={products}>
             <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">
               Skip to content
             </a>

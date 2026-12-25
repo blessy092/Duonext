@@ -1,13 +1,22 @@
-/* The only place pages read products from. Phase 3 swaps the body for Supabase queries. */
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+/* The only place pages read products from. Admin products are stored by product-store.ts. */
 import { sampleProducts } from "@/data/samples/products";
 import { showSamples } from "@/lib/site";
+import { readProducts } from "@/services/product-store";
 import type { Category, Product } from "@/types/product";
 
-const all: Product[] = showSamples ? sampleProducts : [];
+export const PRODUCTS_TAG = "products";
 
-export const getAllProducts = () => all;
-export const getByCategory = (category: Category) => all.filter((p) => p.category === category);
-export const getNewArrivals = () => all.filter((p) => p.isNew);
-export const getBestsellers = () => all.filter((p) => p.isBestseller);
-export const getTrending = () => all.filter((p) => p.isTrending);
-export const findProduct = (id: string) => all.find((p) => p.id === id);
+export async function getAllProducts(): Promise<Product[]> {
+  "use cache";
+  cacheTag(PRODUCTS_TAG);
+  cacheLife("minutes");
+  const stored = await readProducts();
+  return showSamples ? [...stored, ...sampleProducts] : stored;
+}
+
+export const getByCategory = async (category: Category) => (await getAllProducts()).filter((p) => p.category === category);
+export const getNewArrivals = async () => (await getAllProducts()).filter((p) => p.isNew);
+export const getBestsellers = async () => (await getAllProducts()).filter((p) => p.isBestseller);
+export const getTrending = async () => (await getAllProducts()).filter((p) => p.isTrending);

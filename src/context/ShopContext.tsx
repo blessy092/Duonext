@@ -3,7 +3,6 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { createPersistentStore } from "@/hooks/persistentStore";
 import { addToCart, removeLine, resolveCart, setQuantity, type CartLine } from "@/lib/utils/cart";
-import { findProduct } from "@/services/catalogue";
 import type { Product } from "@/types/product";
 import { cartSchema, wishlistSchema } from "@/validation/storage";
 
@@ -12,15 +11,18 @@ const wishStore = createPersistentStore<string[]>("duonext.wishlist", (v) => wis
 
 export type Panel = "menu" | "search" | "wishlist" | "cart" | null;
 
-function useShopValue() {
+function useShopValue(products: Product[]) {
   const lines = cartStore.useValue();
   const wishlist = wishStore.useValue();
   const [panel, setPanel] = useState<Panel>(null);
 
-  return useMemo(
-    () => ({
+  return useMemo(() => {
+    const findProduct = (id: string) => products.find((p) => p.id === id);
+    return {
       panel,
       setPanel,
+      products,
+      findProduct,
       cart: resolveCart(lines, findProduct),
       wishlist,
       add: (product: Product, size: string) => cartStore.update((c) => addToCart(c, product, size)),
@@ -30,15 +32,14 @@ function useShopValue() {
       clear: () => cartStore.update(() => []),
       toggleWish: (id: string) =>
         wishStore.update((w) => (w.includes(id) ? w.filter((x) => x !== id) : [...w, id])),
-    }),
-    [lines, wishlist, panel],
-  );
+    };
+  }, [products, lines, wishlist, panel]);
 }
 
 const ShopContext = createContext<ReturnType<typeof useShopValue> | null>(null);
 
-export function ShopProvider({ children }: { children: ReactNode }) {
-  return <ShopContext.Provider value={useShopValue()}>{children}</ShopContext.Provider>;
+export function ShopProvider({ products, children }: { products: Product[]; children: ReactNode }) {
+  return <ShopContext.Provider value={useShopValue(products)}>{children}</ShopContext.Provider>;
 }
 
 export function useShop() {

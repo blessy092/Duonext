@@ -3,7 +3,7 @@
 import { requireUser } from "@/lib/auth";
 import { createOrder, keyId, paymentsOpen, validSignature } from "@/lib/razorpay";
 import { priceOrder } from "@/lib/utils/order";
-import { findProduct } from "@/services/catalogue";
+import { getAllProducts } from "@/services/catalogue";
 import { checkoutSchema, paymentSchema } from "@/validation/checkout";
 
 export async function startCheckout(data: unknown) {
@@ -13,7 +13,8 @@ export async function startCheckout(data: unknown) {
   if (!input.success) return { error: input.error.issues[0].message };
 
   const { lines, name, phone, address, city, state, pincode } = input.data;
-  const order = priceOrder(lines, findProduct);
+  const products = await getAllProducts();
+  const order = priceOrder(lines, (id) => products.find((p) => p.id === id));
   if (!order) return { error: "Something in your bag is no longer available. Please check your bag." };
 
   // Razorpay allows 256 characters per note, so long item lists are split.

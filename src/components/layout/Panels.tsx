@@ -5,20 +5,19 @@ import Link from "next/link";
 import { useState } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Drawer } from "@/components/ui/Drawer";
-import { ProductArt } from "@/components/ui/ProductArt";
+import { ProductImage } from "@/components/ui/ProductImage";
 import { useShop } from "@/context/ShopContext";
 import { navLinks } from "@/lib/site";
 import { MAX_PER_LINE } from "@/lib/utils/cart";
 import { formatINR } from "@/lib/utils/money";
 import { searchProducts } from "@/lib/utils/search";
-import { findProduct, getAllProducts } from "@/services/catalogue";
 import type { Product } from "@/types/product";
 
 const productHref = (p: Product) => `/${p.category}#product-${p.slug}`;
 
 function Thumb({ product }: { product: Product }) {
   return (
-    <ProductArt kind={product.art} hex={product.colour.hex} label="" className="h-20 w-16 shrink-0 rounded-lg bg-white" />
+    <ProductImage product={product} label="" className="h-20 w-16 shrink-0 rounded-lg bg-white" />
   );
 }
 
@@ -74,14 +73,14 @@ function CartContents({ close }: { close: () => void }) {
           <span>{formatINR(cart.subtotal)}</span>
         </p>
         <ButtonLink href="/checkout" onClick={close} className="mt-4 w-full">Checkout</ButtonLink>
-        <p className="mt-2 text-xs">These are sample items. Payment is in test mode.</p>
+        <p className="mt-2 text-xs">Payment is in test mode.</p>
       </div>
     </>
   );
 }
 
 function WishlistContents({ close }: { close: () => void }) {
-  const { wishlist, toggleWish, add, cart } = useShop();
+  const { wishlist, toggleWish, add, cart, findProduct } = useShop();
   const products = wishlist.flatMap((id) => findProduct(id) ?? []);
   if (products.length === 0) return <Empty text="Tap the heart on anything you love." close={close} />;
 
@@ -115,7 +114,8 @@ function WishlistContents({ close }: { close: () => void }) {
 
 function SearchContents({ close }: { close: () => void }) {
   const [query, setQuery] = useState("");
-  const results = searchProducts(getAllProducts(), query);
+  const { products } = useShop();
+  const results = searchProducts(products, query);
 
   return (
     <div className="mx-auto max-w-2xl">

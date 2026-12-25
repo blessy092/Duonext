@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { changeUser, createUser } from "@/app/actions/admin";
 import { logout } from "@/app/actions/auth";
+import { ProductList } from "@/components/admin/ProductList";
 import { ActionForm, inputClass } from "@/components/auth/Form";
 import { Orders } from "@/components/checkout/Orders";
 import { buttonClass } from "@/components/ui/Button";
@@ -43,6 +44,10 @@ async function Dashboard({ searchParams }: Pick<PageProps<"/admin">, "searchPara
       </div>
 
       <section className={`${card} mt-8`}>
+        <ProductList />
+      </section>
+
+      <section className={`${card} mt-6`}>
         <h2 className="mb-4 text-2xl font-semibold">Paid orders</h2>
         <Orders />
       </section>

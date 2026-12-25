@@ -1,3 +1,4 @@
+import { productSchema } from "@/validation/product";
 import { priceOrder } from "@/lib/utils/order";
 import { describe, expect, it } from "vitest";
 import { sampleProducts } from "../../data/samples/products";
@@ -84,5 +85,18 @@ describe("priceOrder", () => {
     expect(priceOrder([{ productId: "d4", size: "M", quantity: 1 }], catalogue)).toBeNull();
     expect(priceOrder([{ productId: "j5", size: "One size", quantity: 4 }], catalogue)).toBeNull();
     expect(priceOrder([], catalogue)).toBeNull();
+  });
+});
+
+describe("productSchema", () => {
+  const form = { name: "Teal Maxi", category: "dresses", subcategory: "Maxi", description: "", price: "999.50", compareAtPrice: "", colourName: "Teal", colourHex: "#008080", sizes: "S, M, S", stock: "3" };
+
+  it("accepts unticked boxes and converts rupees to paise", () => {
+    expect(productSchema.parse(form)).toMatchObject({ price: 99950, sizes: ["S", "M"], stock: 3, isNew: false, isTrending: false });
+  });
+
+  it("rejects an original price below the price and a blank stock", () => {
+    expect(productSchema.safeParse({ ...form, compareAtPrice: "500" }).success).toBe(false);
+    expect(productSchema.safeParse({ ...form, stock: "" }).success).toBe(false);
   });
 });

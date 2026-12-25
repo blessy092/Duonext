@@ -25,6 +25,9 @@ export interface Product {
   sizes: string[];
   stock: number;
   art: ArtKind;
+  /** Photo address. Without one, the line drawing named by `art` is shown. */
+  image?: string;
+  description?: string;
   isNew?: boolean;
   isBestseller?: boolean;
   isTrending?: boolean;

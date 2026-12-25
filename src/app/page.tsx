@@ -6,14 +6,14 @@ import { getBestsellers, getNewArrivals, getTrending } from "@/services/catalogu
 
 export const metadata = pageMetadata("/", `${site.name} | Women’s Dresses & Jewellery`, site.description);
 
-export default function HomePage() {
+export default async function HomePage() {
   return (
     <>
       <Hero />
       <Collections />
-      <ProductRail eyebrow="Just in" title="New Arrivals" products={getNewArrivals()} tinted />
-      <ProductRail eyebrow="Loved most" title="Best Sellers" products={getBestsellers()} />
-      <ProductRail eyebrow="Right now" title="Trending" products={getTrending()} tinted />
+      <ProductRail eyebrow="Just in" title="New Arrivals" products={await getNewArrivals()} tinted />
+      <ProductRail eyebrow="Loved most" title="Best Sellers" products={await getBestsellers()} />
+      <ProductRail eyebrow="Right now" title="Trending" products={await getTrending()} tinted />
       <PromoBanner />
       <BrandStory />
       <WhyChoose />

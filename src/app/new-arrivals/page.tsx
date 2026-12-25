@@ -8,6 +8,6 @@ export const metadata = pageMetadata(
   "The latest dresses and jewellery to join the DuoNext collection.",
 );
 
-export default function NewArrivalsPage() {
-  return <CollectionPage title="New Arrivals" intro="The newest additions to our collection." products={getNewArrivals()} />;
+export default async function NewArrivalsPage() {
+  return <CollectionPage title="New Arrivals" intro="The newest additions to our collection." products={await getNewArrivals()} />;
 }

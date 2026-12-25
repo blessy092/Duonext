@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Check, Heart } from "lucide-react";
 import { useEffect, useState } from "react";
 import { buttonClass } from "@/components/ui/Button";
-import { ProductArt } from "@/components/ui/ProductArt";
+import { ProductImage } from "@/components/ui/ProductImage";
 import { useShop } from "@/context/ShopContext";
 import { discountPercent, formatINR } from "@/lib/utils/money";
 import type { Product } from "@/types/product";
@@ -35,15 +35,16 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group flex h-full flex-col rounded-2xl border border-blush bg-white p-2 transition-shadow hover:shadow-soft sm:p-3">
       <div className="relative overflow-hidden rounded-xl bg-cream">
-        <ProductArt
-          kind={product.art}
-          hex={product.colour.hex}
-          label={`Illustration of ${product.name} in ${product.colour.name}`}
+        <ProductImage
+          product={product}
+          label={product.image ? product.name : `Illustration of ${product.name} in ${product.colour.name}`}
           className="aspect-[5/6] w-full transition-transform duration-500 group-hover:scale-110"
         />
-        <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[10px] uppercase tracking-widest">
-          Sample
-        </span>
+        {!product.id.startsWith("p-") && (
+          <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[10px] uppercase tracking-widest">
+            Sample
+          </span>
+        )}
         <motion.button
           type="button"
           whileTap={{ scale: 0.8 }}
@@ -61,6 +62,7 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="flex flex-1 flex-col px-1 pt-3">
         <p className="text-[11px] uppercase tracking-[0.2em] text-mocha-deep">{product.subcategory}</p>
         <h3 className="mt-1 text-lg font-semibold leading-tight sm:text-xl">{product.name}</h3>
+        {product.description && <p className="mt-1 line-clamp-2 text-xs">{product.description}</p>}
         <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-sm">
           <span className="font-medium">{formatINR(product.price)}</span>
           {off > 0 && (

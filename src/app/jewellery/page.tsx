@@ -8,6 +8,6 @@ export const metadata = pageMetadata(
   "Discover DuoNext earrings, necklaces, bracelets, rings, jewellery sets and accessories to finish every look.",
 );
 
-export default function JewelleryPage() {
-  return <CollectionPage title="Jewellery" intro="Earrings, necklaces, bracelets, rings, sets and little extras." products={getByCategory("jewellery")} />;
+export default async function JewelleryPage() {
+  return <CollectionPage title="Jewellery" intro="Earrings, necklaces, bracelets, rings, sets and little extras." products={await getByCategory("jewellery")} />;
 }
