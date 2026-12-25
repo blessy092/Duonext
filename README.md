@@ -66,6 +66,15 @@ npm run create-user -- user customer@example.com
 Public sign-up sends a confirmation email. Supabase's built-in email service is limited
 to testing, so set up custom SMTP before launch.
 
+## Payments
+
+Razorpay checkout at `/checkout` (login required). Set `NEXT_PUBLIC_RAZORPAY_KEY_ID` and
+`RAZORPAY_KEY_SECRET`. The server prices the bag and verifies the payment signature.
+Orders are kept in Razorpay: customers see their paid orders under My account and admins
+see all of them, from the latest 100 Razorpay orders. There is no webhook, stock
+reduction, shipping charge or order email yet. Live keys are refused while sample
+products are shown.
+
 ## Sample content
 
 Products, prices, illustrations and testimonials are samples for development.
@@ -79,6 +88,8 @@ bag, wishlist and search saved in the browser).
 
 Partly done: **Phase 2** (accounts and roles; no database tables yet, no password reset).
 
+Checkout with Razorpay (phases 5 and 6) works in test mode, without stock, shipping or webhook.
+
 Not yet: product management (3), product pages and filters (4),
-checkout (5), Razorpay (6), customer dashboard (7), admin (8), SEO and performance (9),
+customer dashboard (7), admin (8), SEO and performance (9),
 security, deployment and launch checklist (10). The site is not ready to take orders.

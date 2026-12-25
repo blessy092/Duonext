@@ -27,6 +27,7 @@ function useShopValue() {
       setQty: (product: Product, size: string, quantity: number) =>
         cartStore.update((c) => setQuantity(c, product, size, quantity)),
       remove: (id: string, size: string) => cartStore.update((c) => removeLine(c, id, size)),
+      clear: () => cartStore.update(() => []),
       toggleWish: (id: string) =>
         wishStore.update((w) => (w.includes(id) ? w.filter((x) => x !== id) : [...w, id])),
     }),

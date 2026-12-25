@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { changeUser, createUser } from "@/app/actions/admin";
 import { logout } from "@/app/actions/auth";
 import { ActionForm, inputClass } from "@/components/auth/Form";
+import { Orders } from "@/components/checkout/Orders";
 import { buttonClass } from "@/components/ui/Button";
 import { requireAdmin } from "@/lib/auth";
 import { isBlocked, roleOf } from "@/lib/roles";
@@ -42,6 +43,11 @@ async function Dashboard({ searchParams }: Pick<PageProps<"/admin">, "searchPara
       </div>
 
       <section className={`${card} mt-8`}>
+        <h2 className="mb-4 text-2xl font-semibold">Paid orders</h2>
+        <Orders />
+      </section>
+
+      <section className={`${card} mt-6`}>
         <h2 className="text-2xl font-semibold">Users</h2>
         <ul className="mt-4 divide-y divide-blush">
           {users.map((u) => {

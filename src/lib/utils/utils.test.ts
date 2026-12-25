@@ -1,3 +1,4 @@
+import { priceOrder } from "@/lib/utils/order";
 import { describe, expect, it } from "vitest";
 import { sampleProducts } from "../../data/samples/products";
 import { addToCart, MAX_PER_LINE, removeLine, resolveCart, setQuantity, type CartLine } from "./cart";
@@ -68,5 +69,20 @@ describe("search", () => {
   it("requires every word and ignores case", () => {
     expect(searchProducts(sampleProducts, "ROSE earrings").map((p) => p.id)).toEqual(["j1"]);
     expect(searchProducts(sampleProducts, "   ")).toEqual([]);
+  });
+});
+
+describe("priceOrder", () => {
+  const catalogue = (id: string) => sampleProducts.find((p) => p.id === id);
+
+  it("charges the catalogue price", () => {
+    expect(priceOrder([{ productId: "d1", size: "M", quantity: 2 }], catalogue)?.amount).toBe(259800);
+  });
+
+  it("rejects unknown items, sold out items and more than stock", () => {
+    expect(priceOrder([{ productId: "nope", size: "M", quantity: 1 }], catalogue)).toBeNull();
+    expect(priceOrder([{ productId: "d4", size: "M", quantity: 1 }], catalogue)).toBeNull();
+    expect(priceOrder([{ productId: "j5", size: "One size", quantity: 4 }], catalogue)).toBeNull();
+    expect(priceOrder([], catalogue)).toBeNull();
   });
 });

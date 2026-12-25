@@ -4,6 +4,7 @@ import { changePassword, logout, updateProfile } from "@/app/actions/auth";
 import { ActionForm } from "@/components/auth/Form";
 import { SavedItems } from "@/components/auth/SavedItems";
 import { ButtonLink, buttonClass } from "@/components/ui/Button";
+import { Orders } from "@/components/checkout/Orders";
 import { requireUser } from "@/lib/auth";
 import { roleOf } from "@/lib/roles";
 
@@ -62,6 +63,10 @@ async function Account() {
         <section className={`${card} md:col-span-2`}>
           <h2 className="mb-4 text-2xl font-semibold">Saved on this device</h2>
           <SavedItems />
+        </section>
+        <section className={`${card} md:col-span-2`}>
+          <h2 className="mb-4 text-2xl font-semibold">My orders</h2>
+          <Orders userId={user.id} />
         </section>
       </div>
     </>

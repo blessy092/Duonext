@@ -3,6 +3,7 @@
 import { Minus, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { ButtonLink } from "@/components/ui/Button";
 import { Drawer } from "@/components/ui/Drawer";
 import { ProductArt } from "@/components/ui/ProductArt";
 import { useShop } from "@/context/ShopContext";
@@ -72,7 +73,8 @@ function CartContents({ close }: { close: () => void }) {
           <span>Subtotal</span>
           <span>{formatINR(cart.subtotal)}</span>
         </p>
-        <p className="mt-2 text-xs">These are sample items. Online checkout is not open yet.</p>
+        <ButtonLink href="/checkout" onClick={close} className="mt-4 w-full">Checkout</ButtonLink>
+        <p className="mt-2 text-xs">These are sample items. Payment is in test mode.</p>
       </div>
     </>
   );
